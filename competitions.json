@@ -1,0 +1,103 @@
+{
+ "source": "Мои тренировки — подборка из официальных источников",
+ "updated": "2026-12-12",
+ "note": "Даты проверены по сайтам World Aquatics и федерации Qazaq Aquatics (aquatics.kz). Республиканский календарь РК на 2027 год пока не опубликован — добавляйте старты вручную или обновляйте этот файл.",
+ "competitions": [
+  {
+   "id": "wa-sw-wc-2026-astana",
+   "title": "Кубок мира World Aquatics по плаванию 2026 — финальный этап (Silk Road Tour)",
+   "sport": "Плавание",
+   "startDate": "2026-10-15",
+   "endDate": "2026-10-17",
+   "city": "Астана",
+   "country": "Казахстан",
+   "level": "Международный",
+   "url": "https://www.worldaquatics.com/competitions/5199/world-aquatics-swimming-world-cup-2026",
+   "source": "World Aquatics"
+  },
+  {
+   "id": "kz-champ-2026",
+   "title": "Чемпионат Республики Казахстан по плаванию 2026",
+   "sport": "Плавание",
+   "startDate": "2026-05-05",
+   "endDate": "2026-05-05",
+   "city": "",
+   "country": "Казахстан",
+   "level": "Национальный",
+   "url": "https://aquatics.kz/events/51",
+   "source": "Qazaq Aquatics (aquatics.kz)"
+  },
+  {
+   "id": "wa-champs-2027-swim",
+   "title": "Чемпионат мира World Aquatics 2027 — плавание в бассейне",
+   "sport": "Плавание",
+   "startDate": "2027-07-10",
+   "endDate": "2027-07-18",
+   "city": "Будапешт",
+   "country": "Венгрия",
+   "level": "Мировой",
+   "url": "https://www.worldaquatics.com/news/4441229/world-aquatics-announces-competition-schedule-for-the-world-aquatics-championships-and-world-aquatics-masters-championships-budapest-2027",
+   "source": "World Aquatics"
+  },
+  {
+   "id": "wa-masters-2027-swim",
+   "title": "Чемпионат мира World Aquatics среди мастерс 2027 — плавание",
+   "sport": "Плавание",
+   "startDate": "2027-07-03",
+   "endDate": "2027-07-09",
+   "city": "Будапешт",
+   "country": "Венгрия",
+   "level": "Мировой (мастерс)",
+   "url": "https://www.worldaquatics.com/news/4441229/world-aquatics-announces-competition-schedule-for-the-world-aquatics-championships-and-world-aquatics-masters-championships-budapest-2027",
+   "source": "World Aquatics"
+  },
+  {
+   "id": "wa-junior-2027",
+   "title": "Чемпионат мира World Aquatics по плаванию среди юниоров 2027",
+   "sport": "Плавание",
+   "startDate": "2027-08-16",
+   "endDate": "2027-08-21",
+   "city": "Оэйраш",
+   "country": "Португалия",
+   "level": "Мировой (юниоры)",
+   "url": "https://www.worldaquatics.com",
+   "source": "World Aquatics"
+  },
+  {
+   "id": "wa-sw-wc-2027-berlin",
+   "title": "Кубок мира World Aquatics по плаванию 2027 — этап 1",
+   "sport": "Плавание",
+   "startDate": "2027-10-15",
+   "endDate": "2027-10-17",
+   "city": "Берлин",
+   "country": "Германия",
+   "level": "Международный",
+   "url": "https://www.worldaquatics.com",
+   "source": "World Aquatics"
+  },
+  {
+   "id": "wa-sw-wc-2027-paris",
+   "title": "Кубок мира World Aquatics по плаванию 2027 — этап 2",
+   "sport": "Плавание",
+   "startDate": "2027-10-22",
+   "endDate": "2027-10-24",
+   "city": "Париж",
+   "country": "Франция",
+   "level": "Международный",
+   "url": "https://www.worldaquatics.com",
+   "source": "World Aquatics"
+  },
+  {
+   "id": "wa-sw-wc-2027-london",
+   "title": "Кубок мира World Aquatics по плаванию 2027 — этап 3",
+   "sport": "Плавание",
+   "startDate": "2027-10-29",
+   "endDate": "2027-10-31",
+   "city": "Лондон",
+   "country": "Великобритания",
+   "level": "Международный",
+   "url": "https://www.worldaquatics.com",
+   "source": "World Aquatics"
+  }
+ ]
+}
