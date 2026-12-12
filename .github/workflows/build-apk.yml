@@ -1,0 +1,113 @@
+# Сборка универсального APK (все архитектуры: arm64-v8a, armeabi-v7a, x86, x86_64).
+# Запускается вручную (Actions → «Сборка APK» → Run workflow) и при каждом push в main.
+# При push тега вида v1.0.1 APK дополнительно публикуется во вкладке Releases.
+name: Сборка APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      # Если проект загружен в репозиторий одним архивом project.zip — распаковываем его.
+      - name: Распаковка проекта (если загружен архивом)
+        run: |
+          if [ -f project.zip ]; then
+            unzip -o -q project.zip -d .
+            echo "Проект распакован из project.zip"
+          fi
+          test -f package.json
+
+      - name: Название приложения aquadrey
+        run: |
+          sed -i 's/"name": "Мои тренировки"/"name": "aquadrey"/' app.json
+          sed -i 's/Мои тренировки · версия/aquadrey · версия/' "src/app/(tabs)/settings.tsx"
+          sed -i 's/приложения «Мои тренировки»/приложения aquadrey/' src/lib/normalize.ts
+          grep -q '"name": "aquadrey"' app.json
+          echo "Название приложения: aquadrey"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: android-actions/setup-android@v3
+
+      - name: Установка зависимостей
+        run: npm ci
+
+      - name: Проверка типов и тесты
+        run: |
+          npx tsc --noEmit
+          npm test
+
+      - name: Ключ подписи
+        env:
+          KEYSTORE_BASE64: ${{ secrets.TRAINER_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            echo "TRAINER_KEYSTORE_FILE=$RUNNER_TEMP/release.jks" >> "$GITHUB_ENV"
+            echo "Сборка будет подписана постоянным ключом."
+          else
+            echo "::warning::Секрет TRAINER_KEYSTORE_BASE64 не задан — APK подписан отладочным ключом. Для обновлений без потери данных добавьте секреты (см. ИНСТРУКЦИЯ.md)."
+          fi
+
+      - name: Генерация Android-проекта
+        run: npx expo prebuild --platform android --no-install --clean
+
+      - name: Сборка APK
+        env:
+          TRAINER_KEYSTORE_PASSWORD: ${{ secrets.TRAINER_KEYSTORE_PASSWORD }}
+          TRAINER_KEY_ALIAS: ${{ secrets.TRAINER_KEY_ALIAS }}
+          TRAINER_KEY_PASSWORD: ${{ secrets.TRAINER_KEY_PASSWORD }}
+          GRADLE_OPTS: -Dorg.gradle.jvmargs=-Xmx4g
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: Проверка APK
+        run: |
+          APK=android/app/build/outputs/apk/release/app-release.apk
+          test -f "$APK"
+          VERSION=$(node -p "require('./app.json').expo.version")
+          OUT="aquadrey-${VERSION}.apk"
+          cp "$APK" "$OUT"
+          echo "OUT=$OUT" >> "$GITHUB_ENV"
+          echo "Архитектуры внутри APK:"
+          unzip -l "$OUT" | grep -o 'lib/[^/]*/' | sort -u
+          BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+          "$ANDROID_HOME/build-tools/$BT/apksigner" verify --print-certs "$OUT" | head -5
+          "$ANDROID_HOME/build-tools/$BT/aapt2" dump badging "$OUT" | grep -E "package:|sdkVersion|targetSdkVersion|native-code"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aquadrey-apk
+          path: ${{ env.OUT }}
+          retention-days: 90
+
+      - name: Публикация в Releases (для тегов v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.OUT }}
